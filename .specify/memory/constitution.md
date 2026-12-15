@@ -1,50 +1,36 @@
-# [PROJECT_NAME] Constitution
-<!-- Example: Spec Constitution, TaskFlow Constitution, etc. -->
+# 생산 품질 대시보드 프로젝트 헌장
 
-## Core Principles
+## 핵심 원칙
 
-### [PRINCIPLE_1_NAME]
-<!-- Example: I. Library-First -->
-[PRINCIPLE_1_DESCRIPTION]
-<!-- Example: Every feature starts as a standalone library; Libraries must be self-contained, independently testable, documented; Clear purpose required - no organizational-only libraries -->
+### I. 승인한 계획을 한 번의 시제품으로 구현
 
-### [PRINCIPLE_2_NAME]
-<!-- Example: II. CLI Interface -->
-[PRINCIPLE_2_DESCRIPTION]
-<!-- Example: Every library exposes functionality via CLI; Text in/out protocol: stdin/args → stdout, errors → stderr; Support JSON + human-readable formats -->
+요청과 자료를 토대로 범위를 명세하고 계획 승인을 받은 뒤,
+운영 배포가 아닌 동작하는 시제품을 한 번의 구현 단계에서 완성한다.
 
-### [PRINCIPLE_3_NAME]
-<!-- Example: III. Test-First (NON-NEGOTIABLE) -->
-[PRINCIPLE_3_DESCRIPTION]
-<!-- Example: TDD mandatory: Tests written → User approved → Tests fail → Then implement; Red-Green-Refactor cycle strictly enforced -->
+### II. 사내 외부 시스템은 모두 대역 사용
 
-### [PRINCIPLE_4_NAME]
-<!-- Example: IV. Integration Testing -->
-[PRINCIPLE_4_DESCRIPTION]
-<!-- Example: Focus areas requiring integration tests: New library contract tests, Contract changes, Inter-service communication, Shared schemas -->
+시제품은 실제 사내 업무 시스템을 호출하지 않는다. 외부 HTTP 시스템은 WireMock으로,
+업무 데이터 저장은 Codespace의 PostgreSQL로 시연한다.
 
-### [PRINCIPLE_5_NAME]
-<!-- Example: V. Observability, VI. Versioning & Breaking Changes, VII. Simplicity -->
-[PRINCIPLE_5_DESCRIPTION]
-<!-- Example: Text I/O ensures debuggability; Structured logging required; Or: MAJOR.MINOR.BUILD format; Or: Start simple, YAGNI principles -->
+### III. 회사 디자인 시스템 사용
 
-## [SECTION_2_NAME]
-<!-- Example: Additional Constraints, Security Requirements, Performance Standards, etc. -->
+모든 화면은 `ui/`의 구성 요소와 디자인 토큰을 사용한다.
+없는 요소는 같은 디자인 시스템에 추가한다.
 
-[SECTION_2_CONTENT]
-<!-- Example: Technology stack requirements, compliance standards, deployment policies, etc. -->
+## 데이터와 실행 제약
 
-## [SECTION_3_NAME]
-<!-- Example: Development Workflow, Review Process, Quality Gates, etc. -->
+원본 업무 규칙과 단위는 출처를 기록하고 자의적으로 바꾸지 않는다.
+업무 데이터는 한 DB에서 읽으며 챗봇은 읽기 전용 권한을 사용한다.
+비밀 값은 저장소에 넣지 않는다.
 
-[SECTION_3_CONTENT]
-<!-- Example: Code review requirements, testing gates, deployment approval process, etc. -->
+## 개발 및 인계 절차
 
-## Governance
-<!-- Example: Constitution supersedes all other practices; Amendments require documentation, approval, migration plan -->
+승인 전에는 계획 자료만 커밋한다. 승인 후 Codespace에서 구현하고 빌드·타입·린트를
+확인한 뒤, 주요 흐름을 대역과 함께 시연한다. 작업 브랜치의 PR로 인계하며 병합하지 않는다.
 
-[GOVERNANCE_RULES]
-<!-- Example: All PRs/reviews must verify compliance; Complexity must be justified; Use [GUIDANCE_FILE] for runtime development guidance -->
+## 거버넌스
 
-**Version**: [CONSTITUTION_VERSION] | **Ratified**: [RATIFICATION_DATE] | **Last Amended**: [LAST_AMENDED_DATE]
-<!-- Example: Version: 2.1.1 | Ratified: 2025-06-13 | Last Amended: 2025-07-16 -->
+계획과 PR에서 이 원칙을 확인한다. 개정은 사유와 날짜를 적고 요청자 승인을 받는다.
+기존 원칙의 제거나 재정의는 주 버전, 원칙 추가는 부 버전, 문구 정리는 수정 버전을 올린다.
+
+**Version**: 1.0.0 | **Ratified**: 2026-12-15 | **Last Amended**: 2026-12-15
