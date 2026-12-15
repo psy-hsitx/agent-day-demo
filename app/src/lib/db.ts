@@ -1,9 +1,9 @@
 import { Pool } from 'pg';
 
-import { env } from '@/config/env';
+import { getEnv } from '@/config/env';
 
-const globalForDb = globalThis as unknown as { pool?: Pool };
+const globalForDb: typeof globalThis & { qualityPool?: Pool } = globalThis;
 
-export const pool = globalForDb.pool ?? new Pool({ connectionString: env.DATABASE_URL });
-
-if (process.env.NODE_ENV !== 'production') globalForDb.pool = pool;
+export function getPool() {
+  return globalForDb.qualityPool ??= new Pool({ connectionString: getEnv().DATABASE_URL });
+}

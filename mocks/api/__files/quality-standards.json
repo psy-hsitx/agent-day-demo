@@ -1,0 +1,11 @@
+{
+  "kpis": [
+    { "id": "defects", "name": "평균 불량률", "operation": "average", "target": "defect_rate", "unit": "개/1,000개", "warning": { "comparator": "gte", "threshold": 4 } },
+    { "id": "score", "name": "평균 품질 점수", "operation": "average", "target": "quality_score", "unit": "점", "warning": { "comparator": "lt", "threshold": 70 } },
+    { "id": "risky", "name": "위험 배치 수", "operation": "count", "target": "risky_batches", "unit": "건", "warning": { "comparator": "gte", "threshold": 1 } }
+  ],
+  "batchRiskRules": [
+    { "field": "defect_rate", "comparator": "gte", "threshold": 4, "reason": "불량률 4개/1,000개 이상" },
+    { "field": "quality_score", "comparator": "lt", "threshold": 70, "reason": "품질 점수 70점 미만" }
+  ]
+}

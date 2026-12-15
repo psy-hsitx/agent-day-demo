@@ -11,7 +11,7 @@
 | 항목 | 계획 |
 |---|---|
 | 플랫폼 | 기존 Codespace 안의 웹 앱. Node.js 22 이상, Yarn workspaces, Next.js 16.5.1 App Router, TypeScript 6.0.3 |
-| 의존성 | 기존 React 19.3.1, pg 8.23.1 및 Zod 4.6.7. 챗봇 패키지는 `@github/copilot-sdk` 1.0.34, `@json-render/core` 및 `@json-render/react` 0.24.0으로 고정할 계획 |
+| 의존성 | 기존 React 19.3.1, pg 8.23.1 및 Zod 4.6.7. 챗봇은 `@json-render/core` 및 `@json-render/react` 0.24.0과 Codespace 런타임 프로토콜에 맞는 `@microsoft/copilot-sdk` 2.0.13 사용 |
 | 저장소 | PostgreSQL 17.12에 원본 17개 열과 시정조치 기록. WireMock 3.13.2가 품질 기준 제공 |
 | 화면 | 기존 `@repo/ui` 카드·표·배지·폼·버튼과 토큰. 화면과 챗봇 표를 한 페이지 20행으로 제한. 1280px·390px에서 페이지 전체가 가로로 밀리거나 기능이 가려지지 않도록 배치 |
 | 범위 | 3,240개 배치, 단일 대시보드, 배치당 조치 한 건. 로그인 연동·이메일·엑셀 다운로드 제외 |
