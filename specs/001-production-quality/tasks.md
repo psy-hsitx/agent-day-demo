@@ -57,8 +57,8 @@ description: "생산 품질 대시보드 구현 작업"
 ## 7단계: 검증과 인계
 
 - [X] T021 [P] `docs/ARCHITECTURE.md`와 `docs/FEATURE_MAP.md`를 실제 실행 설정과 구현된 흐름에 맞춘다.
-- [ ] T022 `specs/001-production-quality/quickstart.md`에 따라 Codespace에서 빌드·타입·린트를 확인하고 서비스, 원본 데이터, 4개 기능, 화면 너비, 챗봇 읽기 권한을 시연한다.
-- [ ] T023 구현 브랜치를 커밋·푸시한 뒤 병합하지 않은 검토용 PR을 열고 `.scratch/handback.md`로 인계한다.
+- [X] T022 `specs/001-production-quality/quickstart.md`에 따라 Codespace에서 빌드·타입·린트를 확인하고 서비스, 원본 데이터, 4개 기능, 화면 너비, 챗봇 읽기 권한을 시연한다.
+- [X] T023 구현 브랜치를 커밋·푸시한 뒤 병합하지 않은 검토용 PR을 열고 `.scratch/handback.md`로 인계한다.
 
 ## 순서와 병렬 작업
 
